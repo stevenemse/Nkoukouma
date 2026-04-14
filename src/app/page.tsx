@@ -72,8 +72,8 @@ export default async function HomePage() {
               { icon: "🔬", title: "Dermatologique", desc: "Testé et approuvé pour toutes les peaux" },
               { icon: "🛡️", title: "99,99% Bactéries", desc: "Protection maximale au quotidien" },
             ].map((v, i) => (
-              <div key={v.title} className="p-5 rounded-2xl bg-green-50 hover:bg-green-100 transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                <div className="text-4xl mb-3">{v.icon}</div>
+              <div key={v.title} className="p-5 rounded-2xl bg-green-50 hover:bg-green-100 transition-all duration-300 hover:scale-105 hover:shadow-lg hover-lift">
+                <div className="text-4xl mb-3 animate-bounce-gentle" style={{ animationDelay: `${i * 100}ms` }}>{v.icon}</div>
                 <h3 className="font-bold text-gray-800 mb-1">{v.title}</h3>
                 <p className="text-gray-500 text-xs">{v.desc}</p>
               </div>
@@ -123,12 +123,12 @@ export default async function HomePage() {
               { step: "2", icon: "📝", title: "Renseignez", desc: "Indiquez votre nom, téléphone et adresse de livraison" },
               { step: "3", icon: "💬", title: "WhatsApp", desc: "Confirmez votre commande directement via WhatsApp" },
               { step: "4", icon: "🚚", title: "Livraison", desc: "Recevez votre commande à domicile" },
-            ].map((s) => (
-              <div key={s.step} className="text-center relative">
-                <div className="w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-3 shadow-md">
+            ].map((s, i) => (
+              <div key={s.step} className="text-center relative hover-lift">
+                <div className="w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-3 shadow-md animate-float" style={{ animationDelay: `${i * 200}ms` }}>
                   {s.step}
                 </div>
-                <div className="text-3xl mb-2">{s.icon}</div>
+                <div className="text-3xl mb-2 animate-bounce-gentle" style={{ animationDelay: `${i * 150}ms` }}>{s.icon}</div>
                 <h4 className="font-bold text-gray-800 mb-1">{s.title}</h4>
                 <p className="text-gray-500 text-sm">{s.desc}</p>
               </div>
