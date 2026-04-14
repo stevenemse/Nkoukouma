@@ -20,7 +20,7 @@ export default function FloatingCart() {
   if (count === 0) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 md:right-8 md:bottom-8 z-50">
+    <div className="fixed right-4 bottom-20 md:right-8 md:bottom-24 z-50">
       <div className="relative">
         {isOpen && (
           <div className="absolute bottom-full mb-3 right-0 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 w-64 animate-in fade-in slide-in-from-bottom-2 duration-200">
