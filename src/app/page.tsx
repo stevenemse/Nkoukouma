@@ -146,7 +146,7 @@ export default async function HomePage() {
             Notre équipe est disponible sur WhatsApp pour répondre à toutes vos questions et vous accompagner dans votre commande.
           </p>
           <a
-            href="https://wa.me/237699999999"
+            href="https://wa.me/237686033789"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-white text-green-700 hover:bg-green-50 font-bold px-8 py-3 rounded-full inline-flex items-center gap-2 transition-all shadow-lg"

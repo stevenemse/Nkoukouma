@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       .select()
       .from(settings)
       .where(eq(settings.key, "whatsapp_number"));
-    const whatsappNumber = whatsappSetting?.value || "237699999999";
+    const whatsappNumber = whatsappSetting?.value.replace(/\D/g, "") || "237686033789";
 
     // Build WhatsApp message
     const itemsText = items
