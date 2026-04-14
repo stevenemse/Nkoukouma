@@ -4,7 +4,7 @@ import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function PanierPage() {
@@ -14,11 +14,37 @@ export default function PanierPage() {
 
   const [form, setForm] = useState({
     customerName: user?.name || "",
-    customerPhone: "",
+    customerPhone: user?.phone || "",
     deliveryAddress: "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (user) {
+      setForm((prev) => ({
+        ...prev,
+        customerName: prev.customerName || user.name,
+      }));
+    }
+  }, [user]);
+
+  // Fetch user profile data for phone
+  useEffect(() => {
+    async function fetchUserData() {
+      if (!user) return;
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        if (data.user?.phone) {
+          setForm((prev) => ({ ...prev, customerPhone: data.user.phone }));
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    fetchUserData();
+  }, [user]);
 
   const handleOrder = async () => {
     if (!user) {

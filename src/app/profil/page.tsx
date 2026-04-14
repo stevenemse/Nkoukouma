@@ -8,25 +8,46 @@ export default function ProfilPage() {
   const [form, setForm] = useState({ name: "", phone: "", address: "" });
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (user) {
       setForm({
         name: user.name,
-        phone: "",
-        address: "",
+        phone: user.phone || "",
+        address: user.address || "",
       });
     }
   }, [user]);
 
   const handleSave = async () => {
     setLoading(true);
-    setTimeout(() => {
+    setError("");
+    
+    try {
+      const res = await fetch("/api/auth/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          address: form.address,
+        }),
+      });
+      
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Erreur lors de l'enregistrement");
+      } else {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+        refresh();
+      }
+    } catch (e) {
+      setError("Erreur réseau");
+    } finally {
       setLoading(false);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
-      refresh();
-    }, 1000);
+    }
   };
 
   return (
@@ -78,6 +99,12 @@ export default function ProfilPage() {
           {saved && (
             <div className="bg-green-50 text-green-700 px-4 py-3 rounded-xl text-sm font-medium animate-in fade-in slide-in-from-top-2 duration-200">
               ✅ Modifications enregistrées
+            </div>
+          )}
+
+          {error && (
+            <div className="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-sm font-medium">
+              {error}
             </div>
           )}
 

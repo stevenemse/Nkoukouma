@@ -16,40 +16,40 @@ export default async function HomePage() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-white/20 blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-white/10 blur-3xl" />
+          <div className="absolute top-10 left-10 w-40 h-40 rounded-full bg-white/20 blur-3xl animate-pulse" />
+          <div className="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-white/10 blur-3xl animate-pulse delay-200" />
         </div>
         <div className="max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col md:flex-row items-center gap-10 relative z-10">
           <div className="flex-1 text-center md:text-left">
-            <div className="inline-block bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">
+            <div className="inline-block bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide animate-fade-in">
               100% Naturel · Artisanal · Dermatologique
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
               Le Roi des<br />
-              <span className="text-orange-400">Savons Naturels</span>
+              <span className="text-orange-400 animate-fade-in-up delay-100">Savons Naturels</span>
             </h1>
-            <p className="text-green-100 text-lg mb-2">
+            <p className="text-green-100 text-lg mb-2 animate-fade-in-up delay-200">
               Fabriqués artisanalement au Cameroun, sans conservateurs artificiels.
             </p>
-            <p className="text-green-200 text-base mb-8">
+            <p className="text-green-200 text-base mb-8 animate-fade-in-up delay-300">
               Élimine <span className="font-bold text-white">99,99% des bactéries</span> tout en prenant soin de votre peau.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in-up delay-400">
               <Link
                 href="/produits"
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl active:scale-95"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl active:scale-95 hover:-translate-y-1"
               >
                 Commander maintenant
               </Link>
               <Link
                 href="/produits"
-                className="border-2 border-white/60 hover:border-white text-white px-8 py-3 rounded-full font-semibold text-lg transition-all hover:bg-white/10"
+                className="border-2 border-white/60 hover:border-white text-white px-8 py-3 rounded-full font-semibold text-lg transition-all hover:bg-white/10 hover:scale-105"
               >
                 Nos produits
               </Link>
             </div>
           </div>
-          <div className="flex-1 flex justify-center">
+          <div className="flex-1 flex justify-center animate-fade-in-up delay-200">
             <Image
               src={LOGO_URL}
               alt="N'Koukouma Savon Dermatologique"
@@ -71,8 +71,8 @@ export default async function HomePage() {
               { icon: "🏺", title: "Artisanal", desc: "Fabriqué à la main selon des méthodes traditionnelles" },
               { icon: "🔬", title: "Dermatologique", desc: "Testé et approuvé pour toutes les peaux" },
               { icon: "🛡️", title: "99,99% Bactéries", desc: "Protection maximale au quotidien" },
-            ].map((v) => (
-              <div key={v.title} className="p-5 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors">
+            ].map((v, i) => (
+              <div key={v.title} className="p-5 rounded-2xl bg-green-50 hover:bg-green-100 transition-all duration-300 hover:scale-105 hover:shadow-lg">
                 <div className="text-4xl mb-3">{v.icon}</div>
                 <h3 className="font-bold text-gray-800 mb-1">{v.title}</h3>
                 <p className="text-gray-500 text-xs">{v.desc}</p>
@@ -83,7 +83,7 @@ export default async function HomePage() {
       </section>
 
       {/* Products Section */}
-      <section className="py-16 bg-gray-50">
+      <section id="products" className="py-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-10">
             <span className="text-orange-500 font-semibold text-sm uppercase tracking-widest">Notre Gamme</span>

@@ -25,6 +25,7 @@ export default function AdminCommandesPage() {
   const [newStatus, setNewStatus] = useState("");
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const load = () => {
     fetch("/api/orders")
@@ -54,6 +55,23 @@ export default function AdminCommandesPage() {
     setSaving(false);
     setSelected(null);
     load();
+  };
+
+  const deleteOrder = async () => {
+    if (!selected) return;
+    if (!confirm("Êtes-vous sûr de vouloir supprimer cette commande ?")) return;
+    
+    setDeleting(true);
+    const res = await fetch(`/api/orders/${selected.id}`, { method: "DELETE" });
+    const data = await res.json();
+    setDeleting(false);
+    
+    if (res.ok) {
+      setSelected(null);
+      load();
+    } else {
+      alert(data.error || "Impossible de supprimer");
+    }
   };
 
   if (loading) return <div className="text-center py-20 text-gray-400">Chargement...</div>;
@@ -198,6 +216,15 @@ export default function AdminCommandesPage() {
             </div>
 
             <div className="flex gap-3 mt-5">
+              {(selected.status === "pending" || selected.status === "cancelled") && (
+                <button
+                  onClick={deleteOrder}
+                  disabled={deleting}
+                  className="flex-1 bg-red-500 hover:bg-red-600 disabled:opacity-60 text-white py-2 rounded-full font-bold transition-all"
+                >
+                  {deleting ? "Suppression..." : "Supprimer"}
+                </button>
+              )}
               <button
                 onClick={() => setSelected(null)}
                 className="flex-1 border border-gray-200 text-gray-600 py-2 rounded-full font-semibold hover:bg-gray-50 transition-colors"
