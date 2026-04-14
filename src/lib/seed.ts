@@ -27,11 +27,11 @@ export async function seedDatabase() {
 
   // Seed default settings
   const defaultSettings = [
-    { key: "whatsapp_number", value: "237699999999" },
+    { key: "whatsapp_number", value: "+237686033789" },
     { key: "shop_name", value: "N'Koukouma" },
     { key: "shop_tagline", value: "Le Roi des Savons Naturels" },
     { key: "delivery_fee", value: "0" },
-    { key: "shop_address", value: "Yaoundé, Cameroun" },
+    { key: "shop_address", value: "Douala, Cameroun" },
   ];
 
   for (const s of defaultSettings) {
