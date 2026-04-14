@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LOGO_URL } from "@/lib/constants";
 
 export default function Navbar() {
-  const { count } = useCart();
   const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
@@ -35,17 +33,7 @@ export default function Navbar() {
           <Link href="/produits" className="text-gray-700 hover:text-green-600 font-medium transition-colors">
             Nos Produits
           </Link>
-          <Link href="/panier" className="relative text-gray-700 hover:text-green-600 font-medium transition-colors flex items-center gap-1">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-            Panier
-            {count > 0 && (
-              <span className="absolute -top-2 -right-3 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
-                {count}
-              </span>
-            )}
-          </Link>
+          
           {user ? (
             <div className="flex items-center gap-3">
               {user.role === "admin" && (
@@ -102,9 +90,6 @@ export default function Navbar() {
         <div className="md:hidden bg-white border-t shadow-md px-4 py-4 flex flex-col gap-4">
           <Link href="/" className="text-gray-700 font-medium" onClick={() => setMenuOpen(false)}>Accueil</Link>
           <Link href="/produits" className="text-gray-700 font-medium" onClick={() => setMenuOpen(false)}>Nos Produits</Link>
-          <Link href="/panier" className="text-gray-700 font-medium flex items-center gap-2" onClick={() => setMenuOpen(false)}>
-            Panier {count > 0 && <span className="bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{count}</span>}
-          </Link>
           {user ? (
             <>
               {user.role === "admin" && (

@@ -8,6 +8,13 @@
       "when": 1776117278354,
       "tag": "0000_lovely_vulcan",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1776137743633,
+      "tag": "0001_clean_professor_monster",
+      "breakpoints": true
     }
   ]
 }

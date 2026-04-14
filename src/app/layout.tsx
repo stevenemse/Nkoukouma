@@ -5,6 +5,7 @@ import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingCart from "@/components/FloatingCart";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({
           <CartProvider>
             <Navbar />
             <main className="min-h-screen">{children}</main>
+            <FloatingCart />
             <Footer />
           </CartProvider>
         </AuthProvider>

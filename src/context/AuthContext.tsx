@@ -14,6 +14,7 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, password: string) => Promise<{ error?: string }>;
   register: (data: { name: string; email: string; phone?: string; address?: string; password: string }) => Promise<{ error?: string }>;
+  loginWithGoogle: () => Promise<{ error?: string }>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -64,13 +65,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return {};
   }, []);
 
+  const loginWithGoogle = useCallback(async () => {
+    const { signInWithGoogle } = await import("@/lib/firebase");
+    const result = await signInWithGoogle();
+    if (result.error) return { error: result.error };
+    if (!result.user) return { error: "Échec de la connexion Google" };
+
+    const res = await fetch("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: result.user.email,
+        name: result.user.displayName,
+        googleUid: result.user.uid,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) return { error: data.error };
+    setUser(data.user);
+    return {};
+  }, []);
+
   const logout = useCallback(async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, refresh }}>
+    <AuthContext.Provider value={{ user, loading, login, register, loginWithGoogle, logout, refresh }}>
       {children}
     </AuthContext.Provider>
   );

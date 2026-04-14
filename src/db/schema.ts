@@ -6,7 +6,8 @@ export const users = sqliteTable("users", {
   email: text("email").notNull().unique(),
   phone: text("phone"),
   address: text("address"),
-  passwordHash: text("password_hash").notNull(),
+  passwordHash: text("password_hash"),
+  googleUid: text("google_uid"),
   role: text("role", { enum: ["client", "admin"] }).notNull().default("client"),
   createdAt: integer("created_at", { mode: "timestamp" }).$defaultFn(() => new Date()),
 });
